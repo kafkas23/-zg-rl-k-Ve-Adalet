@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zulme Karşı Sessiz Kalma</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+  }
+  #background {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1s ease-in-out;
+  }
+  #message {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2em;
+    max-width: 80%;
+  }
+</style>
+</head>
+<body>
+<div id="background"></div>
+<div id="message"></div>
+
+<script>
+const images = [
+  'https://images.openai.com/thumbnails/url/DibQ5Hicu1mSUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw42MrMsSkmpDK0w9s4PSjF3yfAsKc0LSwuON06ucnQsy4_yjrAwyUnWLc-PCjTIyvcNKCqqCDdzytFNdFQrBgAi8ioS',
+  'https://images.openai.com/thumbnails/url/J7ieAXicu1mSUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw5OCk7zTDQor0hzNQ8Jskg2M033KXPzCjOwLCiLrMh0jc8sCHfMibAoNDRIqsxxMi31K8rxLwhMNAmrclQrBgAWGCnm',
+  'https://images.openai.com/thumbnails/url/pn_nnXicu1mUUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw40NDbx9M63sCirKMlPdy3xLrQMNHUNTgrx83K2dAoLsjQ0sSxLCzeriHTzdTYLL_fIcSrLLK-sCCxUKwYAnQgojQ',
+  'https://images.openai.com/thumbnails/url/IIklpHicu1mSUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw5JNAoxCHD0cMwOiTIu9vYJL_cJK3JPzSlMza_0LE8tKQo08Ut0z_YqqQoyi7Qodc9JNM62LPByyizwdlQrBgAdryon'
+];
+
+const messages = [
+  { text: "Bu site sessiz kalınan zulmü açığa vuruyor. Sen de paylaş! Link bio'da!", lang: "tr" },
+  { text: "This site exposes the silent injustices. Share it! Link in bio!", lang: "en" },
+  { text: "هذا الموقع يكشف الظلم الصامت. شاركه! رابط في البايو!", lang: "ar" },
+  { text: "Этот сайт раскрывает молчаливые несправедливости. Поделись! Ссылка в био!", lang: "ru" },
+  { text: "这个网站揭露了被忽视的不公。分享它！链接在简介！", lang: "zh" }
+];
+
+let currentImage = 0;
+let currentMessage = 0;
+
+function showNext() {
+  // background
+  currentImage = (currentImage + 1) % images.length;
+  document.getElementById('background').style.backgroundImage = `url('${images[currentImage]}')`;
+
+  // message
+  currentMessage = (currentMessage + 1) % messages.length;
+  const msgDiv = document.getElementById('message');
+  msgDiv.style.opacity = 0;
+  setTimeout(() => {
+    msgDiv.textContent = messages[currentMessage].text;
+    msgDiv.style.opacity = 1;
+  }, 500);
+}
+
+document.getElementById('background').style.backgroundImage = `url('${images[0]}')`;
+document.getElementById('message').textContent = messages[0].text;
+
+setInterval(showNext, 5000);
+</script>
+</body>
+</html>
